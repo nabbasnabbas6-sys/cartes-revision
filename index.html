@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cartes de révision avec la méthode Leitner, dans le navigateur.">
+<title>Cartes de révision</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Cartes de révision</h1>
+  <div class="tools">
+    <button id="export" class="link">Exporter</button>
+    <button id="import" class="link">Importer</button>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="review-title">
+    <h2 id="review-title" aria-live="polite"></h2>
+    <div id="card" class="card">
+      <p id="question" class="question" dir="auto"></p>
+      <p id="answer" class="answer" dir="auto" hidden></p>
+    </div>
+    <div class="actions">
+      <button id="show" class="primary">Voir la réponse</button>
+      <button id="again" hidden>À revoir <kbd>1</kbd></button>
+      <button id="known" class="primary" hidden>Je savais <kbd>2</kbd></button>
+      <button id="samples" hidden>Charger des exemples</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="boxes-title">
+    <h2 id="boxes-title">Boîtes</h2>
+    <ol id="boxes" class="boxes"></ol>
+  </section>
+
+  <section aria-labelledby="add-title">
+    <h2 id="add-title">Ajouter une carte</h2>
+    <form id="form">
+      <label>Question<textarea id="new-question" rows="2" dir="auto" required></textarea></label>
+      <label>Réponse<textarea id="new-answer" rows="2" dir="auto" required></textarea></label>
+      <button class="primary">Ajouter</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section aria-labelledby="list-title">
+    <h2 id="list-title">Toutes les cartes</h2>
+    <ul id="list" class="list"></ul>
+  </section>
+</main>
+<script src="leitner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
